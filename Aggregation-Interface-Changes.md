@@ -1,7 +1,7 @@
 This page discusses [pull request #8](https://github.com/dimitrijejankov/plinycompute/pull/8).
 
 # Next Steps
-* Run all the Aggregation integration tests using the new AggregateComp interface. I have not been able to successfully do this because of the segfault bug. TODO: write wiki page
+* Run all the Aggregation integration tests using the new AggregateComp interface. I have not been able to successfully do this because of the [segfault bug](https://github.com/dimitrijejankov/plinycompute/wiki/Segfault-Bug).
 * Try running the AWS benchmark with the pre-refactor and post-refactor Aggregation to see whether there is a performance impact in the backward-compatible case.
 * Write benchmarks that actually require having a resource-intensive ValueClass. We should test the performance with and without the TempValueClass optimization.
 * In PreaggregationSink and AggregationCombinerSink, we do an extra copy of the ValueType right before using the adder. Should look into removing it if possible. In both files it's marked with `// TODO: is there a way to do this without doing an extra copy?`.
